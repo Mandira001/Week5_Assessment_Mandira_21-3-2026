@@ -1,0 +1,5 @@
+package com.lpu.order_service.dto;
+
+public class BookDto {
+
+}

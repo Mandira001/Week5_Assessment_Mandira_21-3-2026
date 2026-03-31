@@ -1,0 +1,29 @@
+package com.lpu.book_service.service;
+
+import java.util.List;
+
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.lpu.book_service.config.RabbitMQConfig;
+import com.lpu.book_service.entity.Book;
+import com.lpu.book_service.repository.BookRepo;
+
+@Service
+public class BookService {
+
+    @Autowired
+    private BookRepo repo;
+    
+    @RabbitListener(queues = RabbitMQConfig.QUEUE_NAME)
+	public void recieveMessage(OrderMessageDto message) {
+    	System.out.println(
+                "Order received for Book ID: "
+                        + message.getBookId()
+                        + " Quantity: "
+                        + message.getQuantity()
+        );
+	}
+    
+}

@@ -1,0 +1,39 @@
+package com.lpu.order_service.service;
+
+import java.util.List;
+
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.lpu.order_service.config.RabbitMQConfig;
+import com.lpu.order_service.dto.BookDto;
+import com.lpu.order_service.entity.Order;
+import com.lpu.order_service.repo.OrderRepo;
+
+@Service
+public class OrderService {
+	@Autowired
+    private final OrderRepo repo;
+    private final RabbitTemplate rabbitTemplate;
+
+    public OrderService(OrderRepo repo,
+                        RabbitTemplate rabbitTemplate) {
+        this.repo = repo;
+        this.rabbitTemplate = rabbitTemplate;
+    }
+
+    public Order createOrder(Order order) {
+    	order.setStatus("CREATED");
+		
+		Order savedOrder=repo.save(order);
+        // send message to RabbitMQ
+        BookDto message = new BookDto(savedOrder.getBookId(), savedOrder.getQuantity());
+        rabbitTemplate.convertAndSend(RabbitMQConfig.QUEUE_NAME, message);
+        
+		return savedOrder;
+    }
+    public List<Order> viewOrder(){
+		return repo.findAll();
+	}
+}

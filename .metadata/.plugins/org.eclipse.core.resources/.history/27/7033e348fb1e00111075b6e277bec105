@@ -1,0 +1,5 @@
+package com.lpu.book_service.entity;
+
+public class Book {
+
+}

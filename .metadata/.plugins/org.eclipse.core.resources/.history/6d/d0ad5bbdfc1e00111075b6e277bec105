@@ -1,0 +1,5 @@
+package com.lpu.order_service.entity;
+
+public class Order {
+
+}

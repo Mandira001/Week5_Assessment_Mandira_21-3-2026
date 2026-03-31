@@ -1,0 +1,5 @@
+package com.lpu.book_service.service;
+
+public class BookService {
+
+}

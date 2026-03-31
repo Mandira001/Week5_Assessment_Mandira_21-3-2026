@@ -1,0 +1,6 @@
+package com.lpu.book_service.dto;
+
+public class OrderMessage {
+	private int bookId;
+	private int quantity;
+}
